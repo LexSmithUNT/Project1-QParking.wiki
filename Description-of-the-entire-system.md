@@ -26,9 +26,9 @@ The central structure is the **parking-lot grid**, a two-dimensional table with 
 
 ## Component pages
 
-- 1.[Component 1 — Configuration & Initialization](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-1)
-- 2. (Component-2-Sample-Interaction-Processing)
-- 3. 
-- [4. Car Location](Component-4-Car-Location)
-- [5. Reconfiguration After Pickup](Component-5-Reconfiguration-After-Pickup)
-- [6. Parking-Lot Status](Component-6-Parking-Lot-Status)
+- [Component 1 — Configuration & Initialization](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-1)
+- [Component 2 — Sample Interaction Processing](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-2)
+- [Component 3 — Parking-Space Assignment](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-3)
+- [Component 4 — Car Location](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-4)
+- [Component 5 — Reconfiguration After Pickup](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-5)
+- [Component 6 — Parking-Lot Status](https://github.com/LexSmithUNT/Project1-QParking/wiki/Component-6)
