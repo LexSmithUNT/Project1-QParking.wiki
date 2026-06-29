@@ -6,7 +6,7 @@ The project simulates the things a real valet operation has to do: registering c
 
 ## System diagram
 
-<img width="2041" height="1541" alt="qparking-system-diagram" src="https://github.com/user-attachments/assets/860d1ab4-27a1-4ef2-95eb-5bac4a9956b0" />
+<img width="1541" height="2041" alt="qparking-system-diagram" src="https://github.com/user-attachments/assets/860d1ab4-27a1-4ef2-95eb-5bac4a9956b0" />
 
 ## The major components
 
