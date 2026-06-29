@@ -26,7 +26,7 @@ The central structure is the **parking-lot grid**, a two-dimensional table with 
 
 ## Component pages
 
-- [1. Configuration & Initialization](Component-1-Configuration-and-Initialization)
+- [Component 1)
 - [2. Sample Interaction Processing](Component-2-Sample-Interaction-Processing)
 - [3. Parking-Space Assignment](Component-3-Parking-Space-Assignment)
 - [4. Car Location](Component-4-Car-Location)
