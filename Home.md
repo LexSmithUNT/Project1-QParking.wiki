@@ -1,26 +1,26 @@
 # QParking — System Overview
 
-QParking is a simulation of a valet parking operation. Instead of an open lot where any space can be reached directly, cars are kept in a set of *m* "stack" garages, each holding up to *n* cars. Every garage behaves like a stack: the last car parked in a garage is the first one that can be driven out (LIFO). Because retrieving a car that is buried under others means temporarily moving the cars on top of it, the system always keeps one full garage's worth of space (n spaces) empty as room to maneuver. This is why the most cars that can ever be parked at once is n × (m − 1) rather than n × m.
+QParking is a program that simulates running a valet parking lot. The catch is that you can't reach any car directly: cars are kept in m "stack" garages, each one holding up to n cars, and every garage works like a stack — the last car in is the first one you can get back out. If a car is buried under others, you have to pull the cars on top of it first, so the lot always keeps one whole garage's worth of empty space to shuffle cars around. That's why the most cars you can ever have parked at once is n × (m − 1), not n × m.
 
-The project simulates the things a real valet operation has to do: registering customers as they arrive, deciding where to put each car, finding a specific customer's car when they return, and shuffling cars around to free a buried one. On top of that it reports the status of the lot and writes the occupancy out to a file.
+What the program actually does is register customers when they arrive, decide where to park each car, find a customer's car when they come back, and dig a car out when it's blocked. On top of that it reports how full the lot is and writes the lot out to a file.
 
 ## System diagram
 
 <img width="2041" height="1000" alt="qparking-system-diagram" src="https://github.com/user-attachments/assets/860d1ab4-27a1-4ef2-95eb-5bac4a9956b0" />
 
-## The major components
+## The components
 
-The system is divided into six components. **Component 1 – Configuration & Initialization** reads the three input files and builds the program's starting state in memory. **Component 2 – Interaction Processing** reads a script of customer actions and carries each one out, acting as the driver that calls the other components. **Component 3 – Parking-Space Assignment** decides which garage and level a newly arrived car goes into. **Component 4 – Car Location** finds where a given customer's car is currently parked. **Component 5 – Reconfiguration After Pickup** performs the retrieval, moving any cars stacked above the target into the reserved space and then removing the target. **Component 6 – Parking-Lot Status** answers questions about the lot — whether it is full and how many spaces remain — and produces the occupancy output file.
+There are six components. Component 1 reads the input files and sets up the starting state. Component 2 reads the list of customer actions and runs them, calling the other components when it needs to. Component 3 picks where a new car parks. Component 4 finds a parked car. Component 5 handles the actual pickup, moving any cars on top out of the way and taking out the one we want. Component 6 reports the lot's status and writes the output file.
 
-*Implementation status: Component 1 is implemented in the Milestone 1 code; Components 2–6 document the planned design for the final submission.*
+*Right now only Component 1 is built — that's the milestone. The other five are designed here and will be coded for the final submission.*
 
-## How the components work together
+## How they fit together
 
-Everything starts with Component 1, which loads the configuration, the garage layout, and the customer list into shared data structures. From there, Component 2 reads the interaction file one line at a time. A drop-off line ("D") registers a new customer and hands the car to Component 3 for placement. A pickup line ("P") asks Component 4 to locate the customer's car and then hands the result to Component 5, which clears the cars above it and removes it. After each action, Component 6 can report the new status, and at the end it writes the final occupancy to a text file. All of the components read from and write to the same shared model of the lot, so a change made by one is immediately visible to the others.
+It all starts with Component 1 loading the config, the garage layout, and the customers into memory. From there Component 2 reads the interaction file line by line. A drop-off makes a new customer and sends the car to Component 3 to get parked. A pickup sends the id to Component 4 to find the car, then to Component 5 to clear the cars above it and pull it out. Component 6 can print the status after each step, and at the end it writes the final lot to a file. Everything runs off the same copy of the lot, so when one component changes it, the others see the change right away.
 
-## Major data structures
+## The main data structures
 
-The central structure is the **parking-lot grid**, a two-dimensional table with one column per garage and one row per stack level. Each entry is a small `Cell` record noting whether the space is free, restricted (part of the reserved maneuvering garage), or occupied — and if occupied, which customer's id is parked there. Storing the lot this way mirrors the CSV input exactly and lets every component treat a garage as a stack by walking a single column. Customers are held in a **list of `Customer` records** (id, name, phone, and arrival time), and the parsed configuration lives in a small **`Config`** record holding *m*, *n*, and the two data-file names. Some later components also keep lightweight helpers — for example, a lookup from customer id to grid position to speed up car location.
+The big one is the parking lot grid — a 2D table with a column for each garage and a row for each level. Every spot says whether it's empty, restricted (part of the reserved garage), or holding a car, and if it's holding one, whose car it is. Keeping it as a grid means it lines up with the CSV file, and each garage column can be treated as a stack. Customers are kept in a list (id, name, phone, arrival time), and a small Config holds m, n, and the two file names. A couple of the later components may also keep a quick lookup from a customer's id to where their car is, just to make finding it faster.
 
 ## Component pages
 
