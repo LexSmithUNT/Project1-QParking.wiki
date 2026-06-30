@@ -6,7 +6,7 @@ What the program actually does is register customers when they arrive, decide wh
 
 ## System diagram
 
-<img width="1000" height="500" alt="qparking-system-diagram" src="https://github.com/user-attachments/assets/860d1ab4-27a1-4ef2-95eb-5bac4a9956b0" />
+<img width="1000" height="750" alt="qparking-system-diagram" src="https://github.com/user-attachments/assets/860d1ab4-27a1-4ef2-95eb-5bac4a9956b0" />
 
 ## The components
 
