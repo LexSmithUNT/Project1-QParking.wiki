@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Before a car can be retrieved, the system has to know exactly where it is. Given a customer id from a pickup request, this component finds which garage and which level that customer's car occupies, and it also determines how many cars are stacked on top of it — the cars that will have to be moved out of the way. Its result is what makes retrieval possible.
+Before a car can be picked up, you have to know where it is. Given a customer id, this finds which garage and level the car is on, and how many cars are stacked on top of it — those are the ones that have to move first. What it hands back is what makes the pickup possible.
 
 ## Data Storage and Maintenance
 
-Location reads the shared parking-lot grid. The simplest implementation scans the grid for the cell whose stored id matches the request, which needs no extra storage at all. For larger lots the component can maintain an auxiliary index — a hash map from customer id to a (garage, level) pair — updated whenever a car is parked or moved, turning the search into a direct lookup. The trade-off is straightforward: the scan keeps the data model minimal, while the map trades a little bookkeeping for much faster lookups. Either way the authoritative data remains the grid.
+It reads the shared lot grid. The simplest version just scans the grid for the cell whose id matches, which needs no extra storage at all. If the lot were big, I could keep a hash map from id to (garage, level) and update it whenever a car moves, so the search turns into a straight lookup. It's a trade-off: scanning keeps things simple, while the map costs a little bookkeeping but is faster. Either way the grid is still the real source of truth.
 
 ## Functionality
 
-The lookup function receives a customer id and returns the position of that car, or an indication that the id is not parked. Using the grid, it walks the columns and rows until it finds the matching id; using the index, it reads the position straight from the map. Once the position is known, the component counts the occupied cells above the target within the same garage column — these are the blocking cars. That count, together with the position, is handed to Component 5 so it knows how much shuffling the retrieval will require. The component changes nothing in the lot itself; it only reads and reports, which keeps the "find" step cleanly separated from the "move" step.
+The lookup takes an id and gives back where that car is, or says it isn't parked. With the grid it just walks the columns and rows until the id matches; with the map it reads the spot directly. Once it knows where the car is, it counts the occupied cells above it in that same garage — those are the blockers. That count and the position go to Component 5 so it knows how much it has to move. This part doesn't change anything in the lot; it only looks and reports, which keeps finding the car separate from actually moving things.
