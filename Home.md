@@ -12,8 +12,6 @@ What the program actually does is register customers when they arrive, decide wh
 
 There are six components. Component 1 reads the input files and sets up the starting state. Component 2 reads the list of customer actions and runs them, calling the other components when it needs to. Component 3 picks where a new car parks. Component 4 finds a parked car. Component 5 handles the actual pickup, moving any cars on top out of the way and taking out the one we want. Component 6 reports the lot's status and writes the output file.
 
-*Right now only Component 1 is built — that's the milestone. The other five are designed here and will be coded for the final submission.*
-
 ## How they fit together
 
 It all starts with Component 1 loading the config, the garage layout, and the customers into memory. From there Component 2 reads the interaction file line by line. A drop-off makes a new customer and sends the car to Component 3 to get parked. A pickup sends the id to Component 4 to find the car, then to Component 5 to clear the cars above it and pull it out. Component 6 can print the status after each step, and at the end it writes the final lot to a file. Everything runs off the same copy of the lot, so when one component changes it, the others see the change right away.
